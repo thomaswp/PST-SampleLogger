@@ -1,11 +1,12 @@
 {
     "compilerOptions": {
-      "target": "es5",
+      "target": "es2015",
       "module": "es6",
       "outDir": "./dist",
       "strict": true,
       "esModuleInterop": true,
       "moduleResolution": "node",
+      "allowSyntheticDefaultImports": true,
       "sourceMap": true
     },
     "include": ["src"]

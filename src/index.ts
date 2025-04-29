@@ -1,1 +1,24 @@
+import { EventLogger } from "./EventLogger";
+
 console.log('Hello, world!');
+
+const logger = new EventLogger({
+    SubjectID: '123',
+    ToolInstances: 'tool123',
+    CodeStateID: 'code123',
+    Order: 0,
+    CourseID: 'course123',
+    CourseSectionID: 'section123',
+    TermID: 'term123',
+    AssignmentID: 'assignment123',
+    ProblemID: 'problem123',
+    Attempt: 1,
+    ExperimentalCondition: 'condition123',
+    TeamID: 'team123',
+});
+
+logger.projectOpen('abc');
+
+logger.sessionStart();
+
+logger.sessionEnd();
