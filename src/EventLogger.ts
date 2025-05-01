@@ -2,7 +2,7 @@ import { ErrorHandler } from "./ErrorHandler";
 import { EventLoggerBase } from "./EventLoggerBase";
 import { LogState } from "./LogState";
 import { generateID } from "./Util";
-import { MainTableEvent, EventType, DefaultService, EventInitiatorType } from "./api";
+import { MainTableEvent, EventType, DefaultService } from "./api";
 import moment from 'moment';
 
 export class EventLogger extends EventLoggerBase {
@@ -29,7 +29,7 @@ export class EventLogger extends EventLoggerBase {
             EventID: generateID(),
             SubjectID: this.state.SubjectID,
             ToolInstances: this.state.ToolInstances,
-            CodeStateID: this.state.CodeStateID,
+            TempCodeStateID: this.state.TempCodeStateID,
             Order: this.state.Order,
             // Assuming we update the spec to have timezone included
             ClientTimestamp: timestamp,
@@ -41,7 +41,12 @@ export class EventLogger extends EventLoggerBase {
         this.state.Order = (this.state.Order ?? 0) + 1;
 
         // TODO: Batch send
+        // TODO: For some reason addEvents doesn't type properly but addEventWithCodeStates does
         DefaultService.addEvents([event]);
+        DefaultService.addEventsWithCodeStates({
+            events: [],
+            code_states: [],
+        });
     }
 
     private lastSessionID: string | null = null;

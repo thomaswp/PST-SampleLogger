@@ -1,7 +1,7 @@
 export type LogState = {
     SubjectID: string;
     ToolInstances: string;
-    CodeStateID: string;  // Changes frequently
+    TempCodeStateID: string;  // Changes frequently
     Order?: number;  // Changes frequently
     CourseID?: string;
     CourseSectionID?: string;

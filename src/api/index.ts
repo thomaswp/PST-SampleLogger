@@ -10,7 +10,7 @@ export type { OpenAPIConfig } from './core/OpenAPI';
 export type { Body_addEventsWithCodeStates } from './models/Body_addEventsWithCodeStates';
 export type { CodeState } from './models/CodeState';
 export type { CodeStateSection } from './models/CodeStateSection';
-export { EventInitiatorType } from './models/EventInitiatorType';
+export { EventInitiator } from './models/EventInitiator';
 export { EventType } from './models/EventType';
 export type { HTTPValidationError } from './models/HTTPValidationError';
 export type { MainTableEvent } from './models/MainTableEvent';

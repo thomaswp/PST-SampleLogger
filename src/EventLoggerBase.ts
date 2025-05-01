@@ -1,4 +1,4 @@
-import { EventInitiatorType as eventInitiatorType, EventType, MainTableEvent } from "./api";
+import { EventInitiator as EventInitiatorType, EventType, MainTableEvent } from "./api";
 
 export abstract class EventLoggerBase {
 
@@ -32,7 +32,7 @@ export abstract class EventLoggerBase {
     }
 
 
-    public fileCreate(codeStateSection: string, EventInitiator?: eventInitiatorType) {
+    public fileCreate(codeStateSection: string, EventInitiator?: EventInitiatorType) {
         this.logEvent(EventType.FILE_CREATE, {
             CodeStateSection: codeStateSection, EventInitiator: EventInitiator
         });
