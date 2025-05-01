@@ -4,6 +4,7 @@
 /* eslint-disable */
 import type { Body_addEventsWithCodeStates } from '../models/Body_addEventsWithCodeStates';
 import type { CodeState } from '../models/CodeState';
+import type { MainTableEvent } from '../models/MainTableEvent';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
 import { request as __request } from '../core/request';
@@ -15,7 +16,7 @@ export class DefaultService {
      * @throws ApiError
      */
     public static addEvents(
-        requestBody: Array<any>,
+        requestBody: Array<MainTableEvent>,
     ): CancelablePromise<any> {
         return __request(OpenAPI, {
             method: 'POST',
