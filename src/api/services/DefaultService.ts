@@ -4,11 +4,36 @@
 /* eslint-disable */
 import type { Body_addEventsWithCodeStates } from '../models/Body_addEventsWithCodeStates';
 import type { CodeState } from '../models/CodeState';
+import type { ColumnsFileCreate } from '../models/ColumnsFileCreate';
+import type { ColumnsProjectClose } from '../models/ColumnsProjectClose';
+import type { ColumnsProjectOpen } from '../models/ColumnsProjectOpen';
+import type { ColumnsSessionEnd } from '../models/ColumnsSessionEnd';
+import type { ColumnsSessionStart } from '../models/ColumnsSessionStart';
 import type { MainTableEvent } from '../models/MainTableEvent';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
 import { request as __request } from '../core/request';
 export class DefaultService {
+    /**
+     * Get Additional Column Types
+     * Placeholder endpoint to get the additional column types.
+     * @param requestBody
+     * @returns any Successful Response
+     * @throws ApiError
+     */
+    public static getAdditionalColumnTypesPlaceholderGet(
+        requestBody: (ColumnsSessionStart | ColumnsSessionEnd | ColumnsProjectOpen | ColumnsProjectClose | ColumnsFileCreate),
+    ): CancelablePromise<any> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/placeholder',
+            body: requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: `Validation Error`,
+            },
+        });
+    }
     /**
      * Add Events
      * @param requestBody

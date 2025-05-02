@@ -2,8 +2,10 @@ import { ErrorHandler } from "./ErrorHandler";
 import { EventLoggerBase } from "./EventLoggerBase";
 import { LogState } from "./LogState";
 import { generateID } from "./Util";
-import { MainTableEvent, EventType, DefaultService } from "./api";
+import { MainTableEvent, EventType, ColumnsFileCreate, DefaultService, EventInitiator } from "./api";
 import moment from 'moment';
+
+export type AdditionalColumns = Parameters<typeof DefaultService.getAdditionalColumnTypesPlaceholderGet>[0];
 
 export class EventLogger extends EventLoggerBase {
 
@@ -19,7 +21,7 @@ export class EventLogger extends EventLoggerBase {
         this.state = { ...this.state, ...newState };
     }
 
-    public logEvent(eventType: EventType, eventSpecificColumns: Partial<MainTableEvent>) {
+    public logEvent<T extends Partial<MainTableEvent>>(eventType: EventType, eventSpecificColumns: T) {
         const now = moment();
         // ISO 8601 format with milliseconds in local timezone
         const timestamp = now.format('YYYY-MM-DDTHH:mm:ss.SSSZ');
@@ -40,8 +42,18 @@ export class EventLogger extends EventLoggerBase {
         // or should events always be within session (I like the former)
         this.state.Order = (this.state.Order ?? 0) + 1;
 
+        // Testing...
+        // const fileCreateColumns = {
+        //     CodeStateSection: "",
+        //     EventInitiator: EventInitiator.USER_DIRECT_ACTION,
+        // };
+        // this.logEvent(EventType.FILE_CREATE, fileCreateColumns);
+        // this.logEvent<ColumnsFileCreate>(EventType.FILE_CREATE, {
+        //     CodeStateSection: "",
+        //     EventInitiator: EventInitiator.USER_DIRECT_ACTION,
+        // });
+
         // TODO: Batch send
-        // TODO: For some reason addEvents doesn't type properly but addEventWithCodeStates does
         DefaultService.addEvents([event]);
         DefaultService.addEventsWithCodeStates({
             events: [],
