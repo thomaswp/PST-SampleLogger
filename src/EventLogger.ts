@@ -2,7 +2,7 @@ import { ErrorHandler } from "./ErrorHandler";
 import { EventLoggerBase } from "./EventLoggerBase";
 import { LogState } from "./LogState";
 import { generateID } from "./Util";
-import { MainTableEvent, EventType, ColumnsFileCreate, DefaultService, EventInitiator } from "./api";
+import { MainTableEvent, EventType, ColumnsFileCreate, DefaultService, EventInitiator, OpenAPI } from "./api";
 import moment from 'moment';
 
 export type AdditionalColumns = Parameters<typeof DefaultService.getAdditionalColumnTypesPlaceholderGet>[0];
@@ -15,6 +15,13 @@ export class EventLogger extends EventLoggerBase {
         super();
         this.state = startState;
         this.state.Order = this.state.Order || 0;
+    }
+
+    // TODO: Consider authentication, etc., and better understand this
+    public static configure(baseURL: string) {
+        OpenAPI.BASE = baseURL;
+        // OpenAPI.CREDENTIALS = 'include';
+        // OpenAPI.WITH_CREDENTIALS = true;
     }
 
     public updateState(newState: Partial<LogState>) {
