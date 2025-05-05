@@ -12,6 +12,18 @@ export type MainTableEvent = {
     ToolInstances: string;
     Order?: (number | null);
     ClientTimestamp?: (string | null);
+    CourseID?: (string | null);
+    CourseSectionID?: (string | null);
+    TermID?: (string | null);
+    AssignmentID?: (string | null);
+    AssignmentIsGraded?: (boolean | null);
+    ProblemID?: (string | null);
+    ProblemIsGraded?: (boolean | null);
+    Attempt?: (number | null);
+    ExperimentalCondition?: (string | null);
+    TeamID?: (string | null);
+    LoggingErrorID?: (string | null);
+    IsFabricatedEvent?: (boolean | null);
     SessionID?: (string | null);
     CodeStateSection?: (string | null);
     ProjectID?: (string | null);
