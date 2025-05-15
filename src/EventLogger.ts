@@ -64,7 +64,9 @@ export class EventLogger extends EventLoggerBase {
         // });
 
         // TODO: Batch send
-        DefaultService.addEvents([event]);
+        DefaultService.addEvents([event]).then((response) => {
+            console.log("Event logged successfully:", response);
+        });
         // DefaultService.addEventsWithCodeStates({
         //     events: [],
         //     code_states: [],

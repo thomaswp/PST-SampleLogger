@@ -39,6 +39,7 @@ export { EventType } from './models/EventType';
 export { ExecutionResult } from './models/ExecutionResult';
 export type { HTTPValidationError } from './models/HTTPValidationError';
 export { InterventionCategory } from './models/InterventionCategory';
+export type { LogResult } from './models/LogResult';
 export type { MainTableEvent } from './models/MainTableEvent';
 export type { TempCodeState } from './models/TempCodeState';
 export type { ValidationError } from './models/ValidationError';

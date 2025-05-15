@@ -26,6 +26,7 @@ import type { ColumnsRunTest } from '../models/ColumnsRunTest';
 import type { ColumnsSessionEnd } from '../models/ColumnsSessionEnd';
 import type { ColumnsSessionStart } from '../models/ColumnsSessionStart';
 import type { ColumnsSubmit } from '../models/ColumnsSubmit';
+import type { LogResult } from '../models/LogResult';
 import type { MainTableEvent } from '../models/MainTableEvent';
 import type { TempCodeState } from '../models/TempCodeState';
 import type { CancelablePromise } from '../core/CancelablePromise';
@@ -55,12 +56,12 @@ export class DefaultService {
     /**
      * Add Events
      * @param requestBody
-     * @returns any Successful Response
+     * @returns LogResult Successful Response
      * @throws ApiError
      */
     public static addEvents(
         requestBody: Array<MainTableEvent>,
-    ): CancelablePromise<any> {
+    ): CancelablePromise<LogResult> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/events',

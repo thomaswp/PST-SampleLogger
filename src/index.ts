@@ -22,8 +22,8 @@ const logger = new EventLogger({
 
 logger.logProjectOpen('abc');
 
-logger.logSessionStart();
+// logger.logSessionStart();
 
-logger.logSessionEnd();
+// logger.logSessionEnd();
 
-logger.logFileCreate('test', EventInitiator.USER_DIRECT_ACTION);
+// logger.logFileCreate('test', EventInitiator.USER_DIRECT_ACTION);
