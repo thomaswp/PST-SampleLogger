@@ -38,7 +38,7 @@ export class EventLogger extends EventLoggerBase {
             EventID: generateID(),
             SubjectID: this.state.SubjectID,
             ToolInstances: this.state.ToolInstances,
-            TempCodeStateID: this.state.TempCodeStateID,
+            CodeStateID: this.state.TempCodeStateID,
             Order: this.state.Order,
             // Assuming we update the spec to have timezone included
             ClientTimestamp: timestamp,
@@ -70,21 +70,21 @@ export class EventLogger extends EventLoggerBase {
 
     private lastSessionID: string | null = null;
 
-    sessionStart(sessionID?: string) {
+    logSessionStart(sessionID?: string) {
         if (this.lastSessionID) {
             ErrorHandler.logError(`Session already started with ID: ${this.lastSessionID}`);
         }
         this.lastSessionID = sessionID || generateID();
 
-        super.sessionStart(this.lastSessionID);
+        super.logSessionStart(this.lastSessionID);
     }
 
-    sessionEnd() {
+    logSessionEnd() {
         if (this.lastSessionID == null) {
             ErrorHandler.logError("Session not started");
             this.lastSessionID = generateID();
         }
-        super.sessionEnd(this.lastSessionID);
+        super.logSessionEnd(this.lastSessionID);
         this.lastSessionID = null;
     }
 }

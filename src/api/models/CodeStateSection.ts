@@ -7,6 +7,6 @@
  */
 export type CodeStateSection = {
     Code: string;
-    CodeStateSection: string;
+    CodeStateSection?: string;
 };
 

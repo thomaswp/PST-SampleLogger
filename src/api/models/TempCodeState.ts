@@ -6,8 +6,8 @@ import type { CodeStateSection } from './CodeStateSection';
 /**
  * A class representing the state of a whole project at a given time.
  */
-export type CodeState = {
-    CodeStateID: string;
+export type TempCodeState = {
+    TempCodeStateID: string;
     Sections: Array<CodeStateSection>;
 };
 

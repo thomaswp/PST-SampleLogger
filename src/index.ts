@@ -18,10 +18,10 @@ const logger = new EventLogger({
     TeamID: 'team123',
 });
 
-logger.projectOpen('abc');
+logger.logProjectOpen('abc');
 
-logger.sessionStart();
+logger.logSessionStart();
 
-logger.sessionEnd();
+logger.logSessionEnd();
 
-logger.fileCreate('test', EventInitiator.USER_DIRECT_ACTION);
+logger.logFileCreate('test', EventInitiator.USER_DIRECT_ACTION);
