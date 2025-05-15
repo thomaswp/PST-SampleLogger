@@ -3,6 +3,8 @@ import { EventLogger } from "./EventLogger";
 
 console.log('Hello, world!');
 
+EventLogger.configure('http://127.0.0.1:8000/');
+
 const logger = new EventLogger({
     SubjectID: '123',
     ToolInstances: 'tool123',

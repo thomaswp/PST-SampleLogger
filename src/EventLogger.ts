@@ -19,6 +19,9 @@ export class EventLogger extends EventLoggerBase {
 
     // TODO: Consider authentication, etc., and better understand this
     public static configure(baseURL: string) {
+        if (baseURL.endsWith('/')) {
+            baseURL = baseURL.slice(0, -1);
+        }
         OpenAPI.BASE = baseURL;
         // OpenAPI.CREDENTIALS = 'include';
         // OpenAPI.WITH_CREDENTIALS = true;
@@ -62,10 +65,10 @@ export class EventLogger extends EventLoggerBase {
 
         // TODO: Batch send
         DefaultService.addEvents([event]);
-        DefaultService.addEventsWithCodeStates({
-            events: [],
-            code_states: [],
-        });
+        // DefaultService.addEventsWithCodeStates({
+        //     events: [],
+        //     code_states: [],
+        // });
     }
 
     private lastSessionID: string | null = null;
