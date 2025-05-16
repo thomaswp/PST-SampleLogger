@@ -8,7 +8,7 @@ export { OpenAPI } from './core/OpenAPI';
 export type { OpenAPIConfig } from './core/OpenAPI';
 
 export type { Body_addEventsWithCodeStates } from './models/Body_addEventsWithCodeStates';
-export type { CodeStateSection } from './models/CodeStateSection';
+export type { CodeStateSectionEntry } from './models/CodeStateSectionEntry';
 export type { ColumnsCompile } from './models/ColumnsCompile';
 export type { ColumnsCompileError } from './models/ColumnsCompileError';
 export type { ColumnsCompileWarning } from './models/ColumnsCompileWarning';
@@ -41,7 +41,7 @@ export type { HTTPValidationError } from './models/HTTPValidationError';
 export { InterventionCategory } from './models/InterventionCategory';
 export type { LogResult } from './models/LogResult';
 export type { MainTableEvent } from './models/MainTableEvent';
-export type { TempCodeState } from './models/TempCodeState';
+export type { TempCodeStateEntry } from './models/TempCodeStateEntry';
 export type { ValidationError } from './models/ValidationError';
 
 export { DefaultService } from './services/DefaultService';

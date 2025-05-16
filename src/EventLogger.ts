@@ -2,19 +2,19 @@ import { ErrorHandler } from "./ErrorHandler";
 import { EventLoggerBase } from "./EventLoggerBase";
 import { LogState } from "./LogState";
 import { generateID } from "./Util";
-import { MainTableEvent, EventType, ColumnsFileCreate, DefaultService, EventInitiator, OpenAPI, CodeStateSection, TempCodeState, LogResult } from "./api";
+import { MainTableEvent, EventType, DefaultService, OpenAPI, TempCodeStateEntry, LogResult, CodeStateSectionEntry } from "./api";
 import moment from 'moment';
 
 export type AdditionalColumns = Parameters<typeof DefaultService.getAdditionalColumnTypesPlaceholderGet>[0];
 
-export type CodeState = CodeStateSection[];
+export type CodeState = CodeStateSectionEntry[];
 
 export class EventLogger extends EventLoggerBase {
 
     private state: LogState;
 
     private currentCodeStateID = 0;
-    private codeStateHistory: TempCodeState[] = [{TempCodeStateID: "0", Sections: null}];
+    private codeStateHistory: TempCodeStateEntry[] = [{temp_codestate_id: "0", sections: [], is_blank: true}];
 
     constructor(startState: LogState) {
         super();
@@ -45,8 +45,8 @@ export class EventLogger extends EventLoggerBase {
     public updateMultipartCodeState(codestate: CodeState) {
         this.currentCodeStateID++;
         const nextCodeState = {
-            TempCodeStateID: this.currentCodeStateID.toString(),
-            Sections: codestate,
+            temp_codestate_id: this.currentCodeStateID.toString(),
+            sections: codestate,
         }
         this.codeStateHistory.push(nextCodeState);
     }
@@ -72,17 +72,7 @@ export class EventLogger extends EventLoggerBase {
         // or should events always be within session (I like the former)
         this.state.Order = (this.state.Order ?? 0) + 1;
 
-        // Testing...
-        // const fileCreateColumns = {
-        //     CodeStateSection: "",
-        //     EventInitiator: EventInitiator.USER_DIRECT_ACTION,
-        // };
-        // this.logEvent(EventType.FILE_CREATE, fileCreateColumns);
-        // this.logEvent<ColumnsFileCreate>(EventType.FILE_CREATE, {
-        //     CodeStateSection: "",
-        //     EventInitiator: EventInitiator.USER_DIRECT_ACTION,
-        // });
-
+        // TODO: Batch this
         const lastSentCodeStateID = this.currentCodeStateID;
         DefaultService.addEventsWithCodeStates({
             events: [event],
@@ -97,7 +87,7 @@ export class EventLogger extends EventLoggerBase {
                     if (!codeState) {
                         break;
                     }
-                    const numericCSID = parseInt(codeState.TempCodeStateID);
+                    const numericCSID = parseInt(codeState.temp_codestate_id);
                     if (numericCSID >= lastSentCodeStateID) {
                         break;
                     }
@@ -105,10 +95,6 @@ export class EventLogger extends EventLoggerBase {
                 }
             }
         });
-        // DefaultService.addEventsWithCodeStates({
-        //     events: [],
-        //     code_states: [],
-        // });
     }
 
     private lastSessionID: string | null = null;

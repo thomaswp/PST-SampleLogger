@@ -27,8 +27,6 @@ import type { ColumnsSessionEnd } from '../models/ColumnsSessionEnd';
 import type { ColumnsSessionStart } from '../models/ColumnsSessionStart';
 import type { ColumnsSubmit } from '../models/ColumnsSubmit';
 import type { LogResult } from '../models/LogResult';
-import type { MainTableEvent } from '../models/MainTableEvent';
-import type { TempCodeState } from '../models/TempCodeState';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
 import { request as __request } from '../core/request';
@@ -54,53 +52,15 @@ export class DefaultService {
         });
     }
     /**
-     * Add Events
+     * Add Events With Code States
+     * Add events and code states to the database at the same time to ensure consistency.
      * @param requestBody
      * @returns LogResult Successful Response
      * @throws ApiError
      */
-    public static addEvents(
-        requestBody: Array<MainTableEvent>,
-    ): CancelablePromise<LogResult> {
-        return __request(OpenAPI, {
-            method: 'POST',
-            url: '/events',
-            body: requestBody,
-            mediaType: 'application/json',
-            errors: {
-                422: `Validation Error`,
-            },
-        });
-    }
-    /**
-     * Add Code States
-     * @param requestBody
-     * @returns any Successful Response
-     * @throws ApiError
-     */
-    public static addCodeStates(
-        requestBody: Array<TempCodeState>,
-    ): CancelablePromise<any> {
-        return __request(OpenAPI, {
-            method: 'POST',
-            url: '/code_states',
-            body: requestBody,
-            mediaType: 'application/json',
-            errors: {
-                422: `Validation Error`,
-            },
-        });
-    }
-    /**
-     * Add Events With Code States
-     * Add events and code states to the database at the same time to ensure consistency.
-     * @param requestBody
-     * @returns any Successful Response
-     * @throws ApiError
-     */
     public static addEventsWithCodeStates(
         requestBody: Body_addEventsWithCodeStates,
-    ): CancelablePromise<any> {
+    ): CancelablePromise<LogResult> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/events_with_code_states',

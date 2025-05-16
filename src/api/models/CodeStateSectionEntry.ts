@@ -5,7 +5,7 @@
 /**
  * A class representing the state of a file at a given time.
  */
-export type CodeStateSection = {
+export type CodeStateSectionEntry = {
     Code: string;
     CodeStateSection?: string;
 };
