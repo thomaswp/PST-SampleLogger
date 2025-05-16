@@ -8,7 +8,6 @@ EventLogger.configure('http://127.0.0.1:8000/');
 const logger = new EventLogger({
     SubjectID: '123',
     ToolInstances: 'tool123',
-    TempCodeStateID: 'code123',
     Order: 0,
     CourseID: 'course123',
     CourseSectionID: 'section123',

@@ -2,14 +2,19 @@ import { ErrorHandler } from "./ErrorHandler";
 import { EventLoggerBase } from "./EventLoggerBase";
 import { LogState } from "./LogState";
 import { generateID } from "./Util";
-import { MainTableEvent, EventType, ColumnsFileCreate, DefaultService, EventInitiator, OpenAPI } from "./api";
+import { MainTableEvent, EventType, ColumnsFileCreate, DefaultService, EventInitiator, OpenAPI, CodeStateSection, TempCodeState, LogResult } from "./api";
 import moment from 'moment';
 
 export type AdditionalColumns = Parameters<typeof DefaultService.getAdditionalColumnTypesPlaceholderGet>[0];
 
+export type CodeState = CodeStateSection[];
+
 export class EventLogger extends EventLoggerBase {
 
     private state: LogState;
+
+    private currentCodeStateID = 0;
+    private codeStateHistory: TempCodeState[] = [{TempCodeStateID: "0", Sections: null}];
 
     constructor(startState: LogState) {
         super();
@@ -31,6 +36,21 @@ export class EventLogger extends EventLoggerBase {
         this.state = { ...this.state, ...newState };
     }
 
+    public updateSingleFileCodeState(code: string) {
+        this.updateMultipartCodeState([{
+            Code: code,
+        }]);
+    }
+
+    public updateMultipartCodeState(codestate: CodeState) {
+        this.currentCodeStateID++;
+        const nextCodeState = {
+            TempCodeStateID: this.currentCodeStateID.toString(),
+            Sections: codestate,
+        }
+        this.codeStateHistory.push(nextCodeState);
+    }
+
     public logEvent<T extends Partial<MainTableEvent>>(eventType: EventType, eventSpecificColumns: T) {
         const now = moment();
         // ISO 8601 format with milliseconds in local timezone
@@ -41,7 +61,7 @@ export class EventLogger extends EventLoggerBase {
             EventID: generateID(),
             SubjectID: this.state.SubjectID,
             ToolInstances: this.state.ToolInstances,
-            CodeStateID: this.state.TempCodeStateID,
+            CodeStateID: this.currentCodeStateID.toString(),
             Order: this.state.Order,
             // Assuming we update the spec to have timezone included
             ClientTimestamp: timestamp,
@@ -63,9 +83,27 @@ export class EventLogger extends EventLoggerBase {
         //     EventInitiator: EventInitiator.USER_DIRECT_ACTION,
         // });
 
-        // TODO: Batch send
-        DefaultService.addEvents([event]).then((response) => {
+        const lastSentCodeStateID = this.currentCodeStateID;
+        DefaultService.addEventsWithCodeStates({
+            events: [event],
+            code_states: this.codeStateHistory
+        }).then((response: LogResult) => {
             console.log("Event logged successfully:", response);
+            if (response?.success) {
+                // Remove any code states that predate the current one
+                // Keep the current one, since we'll still need it.
+                while (true) {
+                    const codeState = this.codeStateHistory[0];
+                    if (!codeState) {
+                        break;
+                    }
+                    const numericCSID = parseInt(codeState.TempCodeStateID);
+                    if (numericCSID >= lastSentCodeStateID) {
+                        break;
+                    }
+                    this.codeStateHistory.shift();
+                }
+            }
         });
         // DefaultService.addEventsWithCodeStates({
         //     events: [],

@@ -8,6 +8,6 @@ import type { CodeStateSection } from './CodeStateSection';
  */
 export type TempCodeState = {
     TempCodeStateID: string;
-    Sections: Array<CodeStateSection>;
+    Sections: (Array<CodeStateSection> | null);
 };
 
