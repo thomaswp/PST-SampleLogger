@@ -19,6 +19,7 @@ const logger = new EventLogger({
     TeamID: 'team123',
 });
 
+// logger.updateSingleFileCodeState('print("Hello, world!")');
 logger.logProjectOpen('abc');
 
 // logger.logSessionStart();

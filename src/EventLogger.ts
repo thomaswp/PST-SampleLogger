@@ -14,7 +14,7 @@ export class EventLogger extends EventLoggerBase {
     private state: LogState;
 
     private currentCodeStateID = 0;
-    private codeStateHistory: TempCodeStateEntry[] = [{temp_codestate_id: "0", sections: [], is_blank: true}];
+    private codeStateHistory: TempCodeStateEntry[] = [];
 
     constructor(startState: LogState) {
         super();
@@ -56,6 +56,10 @@ export class EventLogger extends EventLoggerBase {
         // ISO 8601 format with milliseconds in local timezone
         const timestamp = now.format('YYYY-MM-DDTHH:mm:ss.SSSZ');
 
+        if (this.codeStateHistory.length === 0) {
+            this.addEmptyCodeState();
+        }
+
         const event: MainTableEvent = {
             EventType: eventType,
             EventID: generateID(),
@@ -95,6 +99,13 @@ export class EventLogger extends EventLoggerBase {
                 }
             }
         });
+    }
+
+    private addEmptyCodeState() {
+        this.currentCodeStateID++;
+        this.codeStateHistory.push(
+            {temp_codestate_id: this.currentCodeStateID.toString(), sections: [], is_blank: true}
+        );
     }
 
     private lastSessionID: string | null = null;

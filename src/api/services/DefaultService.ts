@@ -54,6 +54,9 @@ export class DefaultService {
     /**
      * Add Events With Code States
      * Add events and code states to the database at the same time to ensure consistency.
+     *
+     * Note: TempCodeState.code_state_id is a temporary ID that will be remapped when logging
+     * the events. It is used to map multiple events to the same code state in this request.
      * @param requestBody
      * @returns LogResult Successful Response
      * @throws ApiError
