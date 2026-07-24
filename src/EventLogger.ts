@@ -10,6 +10,8 @@ export type AdditionalColumns = Parameters<typeof DefaultService.getAdditionalCo
 
 export type CodeState = CodeStateSectionEntry[];
 
+export type StateUpdater = (newState: Partial<LogState>) => void;
+
 export class EventLogger extends EventLoggerBase {
 
     private state: LogState;
@@ -17,10 +19,17 @@ export class EventLogger extends EventLoggerBase {
     private currentCodeStateID = 0;
     private codeStateHistory: TempCodeStateEntry[] = [];
 
-    constructor(startState: LogState) {
+    public readonly stateUpdater?: StateUpdater;
+
+    public getState(): Readonly<LogState> {
+        return this.state;
+    }
+
+    constructor(startState: LogState, stateUpdater?: StateUpdater) {
         super();
         this.state = startState;
         this.state.Order = this.state.Order || 0;
+        this.stateUpdater = stateUpdater;
     }
 
     // TODO: Consider authentication, etc., and better understand this
@@ -61,6 +70,10 @@ export class EventLogger extends EventLoggerBase {
             this.addEmptyCodeState();
         }
 
+        if (this.stateUpdater) {
+            this.stateUpdater(this.state);
+        }
+
         const event: MainTableEvent = {
             EventType: eventType,
             EventID: generateID(),
@@ -73,8 +86,6 @@ export class EventLogger extends EventLoggerBase {
             ...eventSpecificColumns
         };
 
-        // TODO: Should the server modify this to make order global...
-        // or should events always be within session (I like the former)
         this.state.Order = (this.state.Order ?? 0) + 1;
 
         // TODO: Batch this

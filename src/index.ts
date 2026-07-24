@@ -1,28 +1,69 @@
+import { get } from "axios";
 import { EventLogger } from "./EventLogger";
+import { LogState } from "./LogState";
+import { EditType, EventInitiator } from "./api";
+
+import * as ace from 'ace-builds';
+
+// Direct Ace to load extra modules (themes/modes) from unpkg CDN
+ace.config.set(
+  'basePath',
+  'https://cdn.jsdelivr.net/npm/ace-builds@1.36.0/src-noconflict/'
+);
+
+// Now initialize your editor
+const editor = ace.edit('editor-container');
+
+// editor.container.style.height = "400px"
+editor.setTheme('ace/theme/monokai')
+editor.session.setMode('ace/mode/python')
+editor.setOptions({
+    fontSize: "12pt"
+});
 
 console.log('Application loaded!');
 
 EventLogger.configure('http://127.0.0.1:8000/');
 
+function getCode() {
+    const codeElement = document.querySelector("form textarea[name=student_code]") as HTMLTextAreaElement;
+    if (codeElement) {
+        return codeElement.value;
+    }
+    return '';
+}
+
 const logger = new EventLogger({
-    SubjectID: '123',
-    ToolInstances: 'tool123',
+    SubjectID: '', // Will be set using the update function
+    ToolInstances: 'SimpleWebIDE-v0.1',
     Order: 0,
-    CourseID: 'course123',
-    CourseSectionID: 'section123',
-    TermID: 'term123',
-    AssignmentID: 'assignment123',
-    ProblemID: 'problem123',
-    Attempt: 1,
-    ExperimentalCondition: 'condition123',
-    TeamID: 'team123',
+    Attempt: 0,
+}, (state: Partial<LogState>) => {
+    state.SubjectID = (<HTMLInputElement>document.getElementById("user_id")).value;
+    state.ProblemID = (<HTMLInputElement>document.getElementById("problem_name")).value;
+    const code = getCode();
+    logger.updateSingleFileCodeState(code);
+    localStorage.setItem("CodeState", code);
 });
 
-// logger.updateSingleFileCodeState('print("Hello, world!")');
-logger.logProjectOpen('abc');
+function incrementAttempt() {
+    logger.updateState({ Attempt: (logger.getState().Attempt || 0) + 1 });
+}
 
-// logger.logSessionStart();
+window.onload = () => {
 
-// logger.logSessionEnd();
+    document?.getElementById("submit")?.addEventListener('click', () => {
+        incrementAttempt();
+        let score = (<HTMLInputElement>document.getElementById("score-input")).value;
+        let numericScore = parseInt(score);
+        if (isNaN(numericScore)) {
+            numericScore = 0;
+        }
+        logger.logSubmit(undefined, numericScore);
+    });
 
-// logger.logFileCreate('test', EventInitiator.USER_DIRECT_ACTION);
+    editor.on('change', (e) => {
+        console.log("Ace editor edited:", e);
+        logger.logFileEdit("default", EditType.GENERIC_EDIT, EventInitiator.USER_DIRECT_ACTION);
+    }
+}
