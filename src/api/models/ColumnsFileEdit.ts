@@ -5,9 +5,13 @@
 import type { EditType } from './EditType';
 import type { EventInitiator } from './EventInitiator';
 export type ColumnsFileEdit = {
+    ParentEventID?: (string | null);
     CodeStateSection: string;
     EventInitiator?: (EventInitiator | null);
     EditType: EditType;
     SourceLocation?: (string | null);
+    InsertText?: (string | null);
+    DeleteText?: (string | null);
+    DeleteLength?: (number | null);
 };
 

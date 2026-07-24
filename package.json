@@ -7,7 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "webpack --mode production",
     "dev": "webpack --mode development --watch",
-    "gen": "npx openapi-typescript-codegen --input http://localhost:8000/openapi.json --output ./src/api --client axios"
+    "gen": "npx openapi-typescript-codegen --input http://127.0.0.1:8000/openapi.json --output ./src/api --client axios"
   },
   "author": "",
   "license": "ISC",
@@ -16,7 +16,8 @@
     "ts-loader": "^9.5.2",
     "typescript": "^5.8.3",
     "webpack": "^5.99.7",
-    "webpack-cli": "^6.0.1"
+    "webpack-cli": "^6.0.1",
+    "openapi-typescript-codegen": "^0.29.0"
   },
   "dependencies": {
     "axios": "^1.9.0",

@@ -34,6 +34,7 @@ export type MainTableEvent = {
     ProjectID?: (string | null);
     ResourceID?: (string | null);
     CodeStateSection?: (string | null);
+    CopiedText?: (string | null);
     DestinationCodeStateSection?: (string | null);
     EventInitiator?: (EventInitiator | null);
     EditType?: (EditType | null);
@@ -52,5 +53,8 @@ export type MainTableEvent = {
     InterventionCategory?: (InterventionCategory | null);
     InterventionType?: (string | null);
     InterventionMessage?: (string | null);
+    InsertText?: (string | null);
+    DeleteText?: (string | null);
+    DeleteLength?: (number | null);
 };
 

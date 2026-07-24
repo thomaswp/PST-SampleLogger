@@ -3,6 +3,7 @@ import { EventLoggerBase } from "./EventLoggerBase";
 import { LogState } from "./LogState";
 import { generateID } from "./Util";
 import { MainTableEvent, EventType, DefaultService, OpenAPI, TempCodeStateEntry, LogResult, CodeStateSectionEntry } from "./api";
+import * as PS2 from "./api";
 import moment from 'moment';
 
 export type AdditionalColumns = Parameters<typeof DefaultService.getAdditionalColumnTypesPlaceholderGet>[0];
@@ -51,7 +52,7 @@ export class EventLogger extends EventLoggerBase {
         this.codeStateHistory.push(nextCodeState);
     }
 
-    public logEvent<T extends Partial<MainTableEvent>>(eventType: EventType, eventSpecificColumns: T) {
+    public logEvent<T extends Partial<MainTableEvent>>(eventType: EventType, eventSpecificColumns: T): PS2.MainTableEvent {
         const now = moment();
         // ISO 8601 format with milliseconds in local timezone
         const timestamp = now.format('YYYY-MM-DDTHH:mm:ss.SSSZ');
@@ -99,6 +100,8 @@ export class EventLogger extends EventLoggerBase {
                 }
             }
         });
+
+        return event;
     }
 
     private addEmptyCodeState() {
@@ -110,21 +113,22 @@ export class EventLogger extends EventLoggerBase {
 
     private lastSessionID: string | null = null;
 
-    logSessionStart(sessionID?: string) {
+    logSessionStart(sessionID?: string): PS2.MainTableEvent {
         if (this.lastSessionID) {
             ErrorHandler.logError(`Session already started with ID: ${this.lastSessionID}`);
         }
         this.lastSessionID = sessionID || generateID();
 
-        super.logSessionStart(this.lastSessionID);
+        return super.logSessionStart(this.lastSessionID);
     }
 
-    logSessionEnd() {
+    logSessionEnd(): PS2.MainTableEvent {
         if (this.lastSessionID == null) {
             ErrorHandler.logError("Session not started");
             this.lastSessionID = generateID();
         }
-        super.logSessionEnd(this.lastSessionID);
+        const event = super.logSessionEnd(this.lastSessionID);
         this.lastSessionID = null;
+        return event;
     }
 }

@@ -16,6 +16,7 @@ export type { ColumnsDebugProgram } from './models/ColumnsDebugProgram';
 export type { ColumnsDebugTest } from './models/ColumnsDebugTest';
 export type { ColumnsFileClose } from './models/ColumnsFileClose';
 export type { ColumnsFileCopy } from './models/ColumnsFileCopy';
+export type { ColumnsFileCopyText } from './models/ColumnsFileCopyText';
 export type { ColumnsFileCreate } from './models/ColumnsFileCreate';
 export type { ColumnsFileDelete } from './models/ColumnsFileDelete';
 export type { ColumnsFileEdit } from './models/ColumnsFileEdit';

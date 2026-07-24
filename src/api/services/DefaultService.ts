@@ -10,6 +10,7 @@ import type { ColumnsDebugProgram } from '../models/ColumnsDebugProgram';
 import type { ColumnsDebugTest } from '../models/ColumnsDebugTest';
 import type { ColumnsFileClose } from '../models/ColumnsFileClose';
 import type { ColumnsFileCopy } from '../models/ColumnsFileCopy';
+import type { ColumnsFileCopyText } from '../models/ColumnsFileCopyText';
 import type { ColumnsFileCreate } from '../models/ColumnsFileCreate';
 import type { ColumnsFileDelete } from '../models/ColumnsFileDelete';
 import type { ColumnsFileEdit } from '../models/ColumnsFileEdit';
@@ -39,7 +40,7 @@ export class DefaultService {
      * @throws ApiError
      */
     public static getAdditionalColumnTypesPlaceholderGet(
-        requestBody: (ColumnsSessionStart | ColumnsSessionEnd | ColumnsProjectOpen | ColumnsProjectClose | ColumnsFileCreate | ColumnsFileDelete | ColumnsFileOpen | ColumnsFileClose | ColumnsFileSave | ColumnsFileRename | ColumnsFileCopy | ColumnsFileEdit | ColumnsFileFocus | ColumnsCompile | ColumnsCompileError | ColumnsCompileWarning | ColumnsSubmit | ColumnsRunProgram | ColumnsRunTest | ColumnsDebugProgram | ColumnsDebugTest | ColumnsResourceView | ColumnsIntervention),
+        requestBody: (ColumnsSessionStart | ColumnsSessionEnd | ColumnsProjectOpen | ColumnsProjectClose | ColumnsFileCreate | ColumnsFileDelete | ColumnsFileOpen | ColumnsFileClose | ColumnsFileSave | ColumnsFileRename | ColumnsFileCopy | ColumnsFileEdit | ColumnsFileFocus | ColumnsFileCopyText | ColumnsCompile | ColumnsCompileError | ColumnsCompileWarning | ColumnsSubmit | ColumnsRunProgram | ColumnsRunTest | ColumnsDebugProgram | ColumnsDebugTest | ColumnsResourceView | ColumnsIntervention),
     ): CancelablePromise<any> {
         return __request(OpenAPI, {
             method: 'GET',

@@ -1,7 +1,6 @@
-import { EventInitiator } from "./api";
 import { EventLogger } from "./EventLogger";
 
-console.log('Hello, world!');
+console.log('Application loaded!');
 
 EventLogger.configure('http://127.0.0.1:8000/');
 
