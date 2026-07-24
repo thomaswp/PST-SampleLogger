@@ -26,11 +26,7 @@ console.log('Application loaded!');
 EventLogger.configure('http://127.0.0.1:8000/');
 
 function getCode() {
-    const codeElement = document.querySelector("form textarea[name=student_code]") as HTMLTextAreaElement;
-    if (codeElement) {
-        return codeElement.value;
-    }
-    return '';
+    return editor.getValue();
 }
 
 const logger = new EventLogger({
@@ -51,6 +47,9 @@ function incrementAttempt() {
 }
 
 window.onload = () => {
+    editor.setValue(localStorage.getItem("CodeState") || "", -1);
+
+    logger.logSessionStart();
 
     document?.getElementById("submit")?.addEventListener('click', () => {
         incrementAttempt();
@@ -64,6 +63,21 @@ window.onload = () => {
 
     editor.on('change', (e) => {
         console.log("Ace editor edited:", e);
-        logger.logFileEdit("default", EditType.GENERIC_EDIT, EventInitiator.USER_DIRECT_ACTION);
-    }
+
+        const text = e.lines ? e.lines.join("\n") : undefined;
+        const isInsertion = e.action === "insert";
+
+        logger.logFileEdit(
+            "default",
+            isInsertion ? EditType.INSERT : EditType.DELETE,
+            EventInitiator.USER_DIRECT_ACTION,
+            e.start.row + ":" + e.start.column,
+            isInsertion ? text : undefined,
+            !isInsertion ? text : undefined,
+        );
+    });
+};
+
+window.onbeforeunload = () => {
+    logger.logSessionEnd();
 }
